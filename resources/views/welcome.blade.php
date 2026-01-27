@@ -188,7 +188,7 @@ const ScatteredHero = () => {
                     transition={{ delay: 0.5 + index * 0.1, duration: 0.8 }}
                     whileHover={{ scale: 1.2, zIndex: 50, rotate: 0 }}
                     className={`absolute w-32 h-40 md:w-48 md:h-60 border-4 border-white shadow-lg cursor-pointer transform hover:shadow-2xl transition-all duration-300 overflow-hidden bg-cover bg-center`}
-                    style={{ backgroundImage: `url('${item.image}')`, filter: 'blur(8px) brightness(0.35)' }}
+                    style={{ backgroundImage: `url('${item.image}')`, filter: 'blur(5px) brightness(0.75)' }}
                 >
                     <div className="w-full h-full flex items-center justify-center bg-black/50 text-white font-hand text-xs font-bold">
                         Project {item.id}
@@ -216,11 +216,11 @@ const ArtchivesSection = () => {
   const [modal, setModal] = React.useState({ open: false, item: null, type: '' });
 
   const projects = [
-    { id: 1, title: 'CAMALIGTAS - DISASTER PREPAREDNESS DSS', desc: 'Decision Support System for community disaster readiness.', github: '#', live: '#', color: 'bg-blue-50' },
-    { id: 2, title: 'BUS RESERVATION SYSTEM', desc: 'For booking bus seats, managing schedules, and handling reservations.', github: '#', live: '#', color: 'bg-red-50' }, 
-    { id: 3, title: 'LOTTO OUTLET PROGRAM', desc: 'A point-of-sale and outlet management system for lotto retailers, including ticket sales, reporting, and transaction logs.', github: '#', live: '#', color: 'bg-green-50' },
-    { id: 3, title: 'Great Books (Academic Project)', desc: 'A point-of-sale and outlet management system for lotto retailers, including ticket sales, reporting, and transaction logs.', github: '#', live: '#', color: 'bg-green-50' },
-    { id: 4, title: 'Ongoing', desc: 'For BUCSC Event', github: '#', live: '#', color: 'bg-yellow-50' },
+    { id: 1, title: 'CAMALIGTAS - DISASTER PREPAREDNESS DSS', desc: 'A decision support system designed to assess and enhance community disaster preparedness. It analyzes vulnerability factors and provides strategic recommendations for mitigation.', img: '/assets/camaligtas.png', github: '#', live: '', color: 'bg-blue-50', modalDesc: 'CAMALIGTAS is a comprehensive Decision Support System built with PHP and Laravel. The system analyzes community vulnerabilities and provides data-driven recommendations for disaster preparedness.', features: ['Vulnerability Assessment', 'Risk Analysis', 'Community Mapping', 'Data Visualization'], tech: ['Laravel', 'Tailwind CSS'], year: '2025' },
+    { id: 2, title: 'BUS RESERVATION SYSTEM', desc: 'A booking and management platform for bus transportation. Features seat selection, schedule management, real-time availability tracking, and secure transaction processing.', img: '/assets/bus.png', github: '#', live: 'https://drive.google.com/file/d/1bf8d_ZqIUEKJONQ7aY0dhQMKvoooQOwS/view?fbclid=IwY2xjawPlsQpleHRuA2FlbQIxMABicmlkETFxaUZxYVV4N2NXQ1FlaXJwc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHtim3I9mSVRZNr4QlzToCM0RsbEJeZTJwIkZ0CkeDvpal-TrvpR5lM5w7qI4_aem_XYGGfMhjA_EjHdpsPr6npw', color: 'bg-red-50', modalDesc: 'This full-stack bus reservation system enables passengers to book seats, view schedules, and manage reservations securely. Administrators can manage routes, track vehicle capacity, and generate reports for operational insights.', features: ['Seat Selection', 'Schedule Management', 'Payment Processing', 'Booking Confirmation', 'Admin Dashboard'], tech: ['Java'], year: '2023' }, 
+    { id: 3, title: 'LOTTO OUTLET PROGRAM', desc: 'An outlet management solution for lotto retailers. Handles ticket sales and outlet performance.', img: '/assets/lotto.png', github: '#', live: 'https://drive.google.com/file/d/1piqynDyIwUsyWV7Jxwq2iQrZIBkeCdqP/view?usp=share_link', color: 'bg-green-50', modalDesc: 'A specialized POS system designed for lotto retailers to streamline ticket sales, track inventory, and manage transactions.', features: ['POS System', 'Ticket Sales', 'Inventory Tracking'], tech: ['C++'], year: '2023' },
+    { id: 4, title: 'Great Books (Academic Project)', desc: 'Showcase literary collections of literary works.', img: '/assets/gbooks.png', github: '#', live: 'https://gbfinal.onrender.com', color: 'bg-purple-50', modalDesc: 'Website for literary archives featuring some of our reported works.', features: ['Interactive'], tech: ['React'], year: '2025' },
+    { id: 5, title: 'Ongoing', desc: 'An exciting new project in development for the presentation of Bicol University Student Council.', img: '/assets/ongoing.png', github: '#', live: '', color: 'bg-yellow-50', modalDesc: 'Currently developing an interactive website to be present in a booth in collaboration with BUCSC.', features: ['In Development', 'University Collaboration', 'Interactive', 'Knowledge about ASEAN'], tech: ['React', 'Php', 'Laravel'], year: '202' },
   ];
 
   return (
@@ -261,9 +261,8 @@ const ArtchivesSection = () => {
                 })
               }
             >
-              <div className={`aspect-[3/4] ${project.color} rounded-2xl overflow-hidden shadow-xl relative mb-6 border border-white flex items-center justify-center`}>
-                <div className="text-6xl text-gray-300 font-serif opacity-50">#{project.id}</div>
-                <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <div className={`aspect-[3/4] rounded-2xl overflow-hidden shadow-xl relative mb-6 border border-white flex items-center justify-center bg-cover bg-center`} style={{ backgroundImage: `url('${project.img}')` }}>
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-2xl scale-0 group-hover:scale-100 transition-transform duration-300">
                     <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-[#d63031] border-b-[8px] border-b-transparent ml-1"></div>
                   </div>
@@ -298,14 +297,47 @@ const ArtchivesSection = () => {
               />
             </div>
 
-            <div className="md:w-1/2 p-6 flex flex-col justify-between">
+            <div className="md:w-1/2 p-6 flex flex-col justify-between overflow-y-auto max-h-[80vh]">
               <div>
+                <span className="text-sm font-hand text-[#d63031] font-bold">PROJECT {modal.item.id} • {modal.item.year}</span>
                 <h3 className="font-serif text-3xl mb-4 text-[#1e272e]">{modal.item.title}</h3>
-                <p className="text-gray-600 mb-6">{modal.item.desc}</p>
+                <p className="text-gray-700 mb-6 leading-relaxed">{modal.item.modalDesc}</p>
+                
+                <div className="mb-6">
+                  <h4 className="font-hand font-bold text-lg text-[#1e272e] mb-3">Key Features</h4>
+                  <ul className="space-y-2">
+                    {modal.item.features && modal.item.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-gray-600">
+                        <span className="text-[#d63031] font-bold">✓</span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mb-6">
+                  <h4 className="font-hand font-bold text-lg text-[#1e272e] mb-3">Technologies</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {modal.item.tech && modal.item.tech.map((t, idx) => (
+                      <span key={idx} className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-semibold">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              {modal.type === 'project' && (
-                <div className="flex gap-4 mt-4">
-                  
+              {modal.type === 'project' && modal.item.live && (
+                <div className="flex gap-4 mt-6 pt-6 border-t border-gray-200">
+                  <motion.a
+                    href={modal.item.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex-1 bg-[#d63031] text-white font-hand font-bold py-3 px-4 rounded-lg text-center hover:bg-red-700 transition-colors"
+                  >
+                    Link
+                  </motion.a>
                 </div>
               )}
             </div>
@@ -407,15 +439,7 @@ const AboutSection = () => {
           BSIT student and aspiring software developer focused on building user-centered systems, clean interfaces, and reliable digital solutions.
         </p>
 
-        <div className="mt-8">
-          <a
-            href="/assets/abane-resume.pdf"
-            download="abane-resume.pdf"
-            className="inline-block px-8 py-4 border border-gray-500 text-gray-700 rounded-lg font-semibold bg-white hover:bg-gray-100 transition-colors"
-          >
-            Download Resume
-          </a>
-        </div>
+
       </div>
 
       {/* RIGHT — BIGGER PASSPORT */}
@@ -488,31 +512,29 @@ const SkillsCardsSection = () => {
     const skills = [
         { 
             heading: "Programming & Web",
-            title: ["HTML", "CSS", "JS", "PHP/Laravel", "C++", "SQL/MySQL"],
+            title: ["HTML", "CSS", "Javascript", "PHP/Laravel", "React", "Bootsrap"],
             icons: [
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#E34F26" d="M19.64 115.45L7.6 0h112.79l-12.04 115.46-44.6 12.35z"/><path fill="#EF652A" d="M64 118.9l36.1-9.98 10.3-115H64z"/><path fill="#EBEBEB" d="M64 52.91H37.91l1.1 12.27H64v-12.27zm0-15.86h25.63l.27-3.08H64V37.05z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#1572B6" d="M19.2 115.4L7.5 0h113l-11.7 115.4-44.8 12.6z"/><path fill="#33A9DC" d="M64 118.9l36.1-9.5 10.4-115.2H64z"/><path fill="#fff" d="M64 52.91H37.91l1.1 12.27H64v-12.27zm0-15.86h25.63l.27-3.08H64V37.05z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#F7DF1E" d="M1.4 1.4h125v125H1.4z"/><path d="M101.3 101.4l-7.1-40.8h-14l7.1 40.8zm-48.4 0l-7.1-40.8h-14l7.1 40.8z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><circle fill="#8993be" cx="64" cy="64" r="64"/><path fill="#fff" d="M64 32l14 64-28-10z"/></svg>,
-                <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#00599C" d="M64 1.4l56 32v64l-56 32-56-32V33.4z"/><path fill="#fff" d="M64 10l48 28v56l-48 28-48-28V38z"/></svg>,
-                <svg className="w-5 h-5" viewBox="0 0 128 128"><rect width="128" height="128" fill="#00758F"/><path fill="#fff" d="M64 32v64M32 64h64"/></svg>
-            ],
+                <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#61DAFB" d="M64 0a64 64 0 1 0 0 128 64 64 0 0 0 0-128zm0 118.2a54.2 54.2 0 1 1 0-108.4 54.2 54.2 0 0 1 0 108.4z"/><path fill="#61DAFB" d="M64 32a32 32 0 1 0 0 64 32 32 0 0 0 0-64zm0 54.2a22.2 22.2 0 1 1 0-44.4 22.2 22.2 0 0 1 0 44.4z"/></svg>
+                ],
             rotation: -5
         },
         { 
             heading: "Tools & Tech",
-            title: ["VS Code", "Git/GitHub", "Cisco Packet Tracer", "Visual Studio"],
+            title: ["Visual Studio Code", "Git/GitHub", "Cisco Packet Tracer"],
             icons: [
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#0078D7" d="M0 0h128v128H0z"/><path fill="#fff" d="M32 32l64 32-64 32V32z"/></svg>, // VS Code icon placeholder
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#181717" d="M64 0a64 64 0 0 0-20 124c3 .6 4-1.3 4-2.9v-10.3c-16 3.5-19-7-19-7-2.7-6.9-6.6-8.7-6.6-8.7-5.4-3.7.4-3.6.4-3.6 6 0 9.2 6.1 9.2 6.1 5.3 9 13.9 6.4 17.3 4.9.5-3.8 2.1-6.4 3.8-7.9-12.8-1.4-26.2-6.4-26.2-28.5 0-6.3 2.3-11.4 6-15.5-.6-1.5-2.6-7.6.6-15.8 0 0 4.9-1.6 16 6a55.1 55.1 0 0 1 29 0c11-7.6 16-6 16-6 3.2 8.2 1.2 14.3.6 15.8 3.7 4.1 6 9.2 6 15.5 0 22.1-13.4 27-26.2 28.4 2.2 1.9 4.2 5.6 4.2 11.3v16.7c0 1.6 1.1 3.5 4 2.9A64 64 0 0 0 64 0"/></svg>, // GitHub
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#1BA0E1" d="M64 0l64 37.1v53.8L64 128 0 90.9V37.1z"/><path fill="#fff" d="M64 8L8 41.6v44.8L64 120l56-33.6V41.6z"/></svg>, // Cisco Packet Tracer placeholder
-                <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#5C2D91" d="M0 0h128v128H0z"/><path fill="#fff" d="M32 32l64 64"/></svg> // Visual Studio placeholder
-            ],
+              ],
             rotation: -2
         },
         { 
             heading: "Concepts",
-            title: ["Systems Analysis", "Database Design", "Networking (VLANs, DHCP, OSPF)", "DSS"],
+            title: ["Systems Analysis", "Database Design", "DSS"],
             icons: [], // no icons
             rotation: 0
         },
@@ -566,9 +588,9 @@ const SkillsCardsSection = () => {
                     </h3>
                     <div className="flex flex-wrap justify-center gap-6">
                         {[
-                            { label: 'GitHub', url: 'https://github.com', icon: 'Github' },
-                            { label: 'LinkedIn', url: 'https://linkedin.com', icon: 'LinkedIn' },
-                            { label: 'Facebook', url: 'https://facebook.com', icon: 'Facebook' },
+                            { label: 'GitHub', url: 'https://github.com/zcrsam', icon: 'Github' },
+                            { label: 'LinkedIn', url: 'https://www.linkedin.com/in/sarahabane/', icon: 'LinkedIn' },
+                            { label: 'Facebook', url: 'https://www.facebook.com/serza.ab/', icon: 'Facebook' },
                             { label: 'Email', url: 'mailto:abanesarah6.gan@gmail.com', icon: 'Mail' }
                         ].map((link) => (
                             <motion.a
@@ -587,92 +609,6 @@ const SkillsCardsSection = () => {
             </section>
         );
 
-        const ContactSection = () => {
-            const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-            const [sent, setSent] = useState(false);
-
-            const handleSubmit = (e) => {
-                e.preventDefault();
-                if (formData.name && formData.email && formData.message) {
-                    const mailtoLink = `mailto:abanesarah6.gan@gmail.com?subject=Message from ${formData.name}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-                    window.location.href = mailtoLink;
-                    setSent(true);
-                    setTimeout(() => {
-                        setFormData({ name: '', email: '', message: '' });
-                        setSent(false);
-                    }, 2000);
-                }
-            };
-
-            return (
-                <section id="contact" className="py-20 px-6 bg-white flex items-center justify-center">
-                    <motion.div
-                        initial={{ y: 40, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
-                        className="w-full max-w-2xl bg-[#fdfaf4] border-2 border-gray-200 rounded-2xl shadow-2xl p-10"
-                    >
-                        <motion.h2 
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            className="font-hand text-4xl mb-3 text-[#2d3436]"
-                        >
-                            Get in Touch
-                        </motion.h2>
-                        <p className="text-gray-600 font-hand text-lg mb-8">
-                            Have a project in mind? Let's chat!
-                        </p>
-
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            <div>
-                                <input
-                                    type="text"
-                                    placeholder="Your Name"
-                                    value={formData.name}
-                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                    className="w-full bg-transparent border-b-2 border-gray-300 outline-none py-2 text-base placeholder:italic placeholder:text-gray-400 focus:border-[#d63031] transition-colors"
-                                    required
-                                />
-                            </div>
-
-                            <div>
-                                <input
-                                    type="email"
-                                    placeholder="Your Email"
-                                    value={formData.email}
-                                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                    className="w-full bg-transparent border-b-2 border-gray-300 outline-none py-2 text-base placeholder:italic placeholder:text-gray-400 focus:border-[#d63031] transition-colors"
-                                    required
-                                />
-                            </div>
-
-                            <div>
-                                <textarea
-                                    rows="3"
-                                    placeholder="Your Message..."
-                                    value={formData.message}
-                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                    className="w-full bg-transparent border-b-2 border-gray-300 outline-none py-2 text-base resize-none placeholder:italic placeholder:text-gray-400 focus:border-[#d63031] transition-colors"
-                                    required
-                                ></textarea>
-                            </div>
-
-                            <div className="pt-4 flex justify-between items-center">
-                                <p className="font-hand text-xs text-gray-400">Response within 48 hours</p>
-                                <motion.button
-                                    type="submit"
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="bg-[#d63031] text-white px-8 py-2 font-serif text-sm shadow-lg rounded-full hover:shadow-xl transition-all"
-                                >
-                                    {sent ? 'Sent!' : 'Send'}
-                                </motion.button>
-                            </div>
-                        </form>
-                    </motion.div>
-                </section>
-            );
-        };
-
         const App = () => (
             <div className="antialiased scroll-smooth">
                 <Navbar />
@@ -680,7 +616,6 @@ const SkillsCardsSection = () => {
                 <AboutSection />
                 <ArtchivesSection />
                 <SkillsCardsSection />
-                <ContactSection />
                 <SocialLinksSection />
             </div>
         );
