@@ -35,5 +35,10 @@ Require all granted\n\
 RUN chown -R www-data:www-data /var/www \
  && chmod -R 755 /var/www
 
+ # Silence Apache warning
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
+
 EXPOSE 80
-CMD ["apache2-foreground"]
+
+CMD ["apache2ctl", "-D", "FOREGROUND"]
+
