@@ -522,7 +522,6 @@ const SkillsCardsSection = () => {
                 ],
             rotation: -5
         },
-        { 
             heading: "Tools & Tech",
             title: ["Visual Studio Code", "Git/GitHub", "Cisco Packet Tracer"],
             icons: [
