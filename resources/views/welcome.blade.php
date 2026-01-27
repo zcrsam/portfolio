@@ -188,9 +188,9 @@ const ScatteredHero = () => {
                     transition={{ delay: 0.5 + index * 0.1, duration: 0.8 }}
                     whileHover={{ scale: 1.2, zIndex: 50, rotate: 0 }}
                     className={`absolute w-32 h-40 md:w-48 md:h-60 border-4 border-white shadow-lg cursor-pointer transform hover:shadow-2xl transition-all duration-300 overflow-hidden bg-cover bg-center`}
-                    style={{ backgroundImage: `url('${item.image}')` }}
+                    style={{ backgroundImage: `url('${item.image}')`, filter: 'blur(6px) brightness(0.4)' }}
                 >
-                    <div className="w-full h-full flex items-center justify-center bg-black/20 text-white font-hand text-xs font-bold">
+                    <div className="w-full h-full flex items-center justify-center bg-black/40 text-white font-hand text-xs font-bold">
                         Project {item.id}
                     </div>
                 </motion.div>
@@ -216,11 +216,11 @@ const ArtchivesSection = () => {
   const [modal, setModal] = React.useState({ open: false, item: null, type: '' });
 
   const projects = [
-    { id: 1, title: 'CAMALIGTAS - DISASTER PREPAREDNESS DSS', desc: 'Decision Support System for community disaster readiness.', github: '#', live: '#', color: 'bg-blue-50' },
-    { id: 2, title: 'BUS RESERVATION SYSTEM', desc: 'For booking bus seats, managing schedules, and handling reservations.', github: '#', live: '#', color: 'bg-red-50' }, 
-    { id: 3, title: 'LOTTO OUTLET PROGRAM', desc: 'A point-of-sale and outlet management system for lotto retailers, including ticket sales, reporting, and transaction logs.', github: '#', live: '#', color: 'bg-green-50' },
-    { id: 3, title: 'Great Books (Academic Project)', desc: 'A point-of-sale and outlet management system for lotto retailers, including ticket sales, reporting, and transaction logs.', github: '#', live: '#', color: 'bg-green-50' },
-    { id: 4, title: 'Ongoing', desc: 'For BUCSC Event', github: '#', live: '#', color: 'bg-yellow-50' },
+    { id: 1, title: 'CAMALIGTAS - DISASTER PREPAREDNESS DSS', desc: 'Decision Support System for community disaster readiness.', github: '#', live: '#', color: 'bg-blue-50', img: '/assets/camaligtas.png' },
+    { id: 2, title: 'BUS RESERVATION SYSTEM', desc: 'For booking bus seats, managing schedules, and handling reservations.', github: '#', live: 'https://drive.google.com/file/d/1Iltse_833-0kuGrblTXo9rJCgIpfD_vv/view?fbclid=IwY2xjawPlie5leHRuA2FlbQIxMABicmlkETF0QmhkWHNQYWVPTXpEVnFwc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHoWQXaiVFrLNwnb4sVK1n65TSwpGPCQYX_tfUKUaPozVVSEaLlXPWiCsLNaM_aem_ECaWbjvk5GZ4ccXxBlx9mg', color: 'bg-red-50', img: '/assets/bus.png' },
+    { id: 3, title: 'LOTTO OUTLET PROGRAM', desc: 'A point-of-sale and outlet management system for lotto retailers, including ticket sales, reporting, and transaction logs.', github: '#', live: '#', color: 'bg-green-50', img: '/assets/lotto.png' },
+    { id: 4, title: 'Great Books (Academic Project)', desc: 'A point-of-sale and outlet management system for lotto retailers, including ticket sales, reporting, and transaction logs.', github: '#', live: '#', color: 'bg-green-50', img: '/assets/gbooks.png' },
+    { id: 5, title: 'Ongoing', desc: 'For BUCSC Event', github: '#', live: '#', color: 'bg-yellow-50', img: '/assets/ongoing.png' },
   ];
 
   return (
@@ -488,26 +488,24 @@ const SkillsCardsSection = () => {
     const skills = [
         { 
             heading: "Programming & Web",
-            title: ["HTML", "CSS", "JS", "PHP/Laravel", "C++", "SQL/MySQL"],
+            title: ["HTML", "CSS", "Javascript", "React", "PHP/Laravel"],
             icons: [
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#E34F26" d="M19.64 115.45L7.6 0h112.79l-12.04 115.46-44.6 12.35z"/><path fill="#EF652A" d="M64 118.9l36.1-9.98 10.3-115H64z"/><path fill="#EBEBEB" d="M64 52.91H37.91l1.1 12.27H64v-12.27zm0-15.86h25.63l.27-3.08H64V37.05z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#1572B6" d="M19.2 115.4L7.5 0h113l-11.7 115.4-44.8 12.6z"/><path fill="#33A9DC" d="M64 118.9l36.1-9.5 10.4-115.2H64z"/><path fill="#fff" d="M64 52.91H37.91l1.1 12.27H64v-12.27zm0-15.86h25.63l.27-3.08H64V37.05z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#F7DF1E" d="M1.4 1.4h125v125H1.4z"/><path d="M101.3 101.4l-7.1-40.8h-14l7.1 40.8zm-48.4 0l-7.1-40.8h-14l7.1 40.8z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><circle fill="#8993be" cx="64" cy="64" r="64"/><path fill="#fff" d="M64 32l14 64-28-10z"/></svg>,
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#00599C" d="M64 1.4l56 32v64l-56 32-56-32V33.4z"/><path fill="#fff" d="M64 10l48 28v56l-48 28-48-28V38z"/></svg>,
-                <svg className="w-5 h-5" viewBox="0 0 128 128"><rect width="128" height="128" fill="#00758F"/><path fill="#fff" d="M64 32v64M32 64h64"/></svg>
-            ],
+                 ],
             rotation: -5
         },
         { 
             heading: "Tools & Tech",
-            title: ["VS Code", "Git/GitHub", "Cisco Packet Tracer", "Visual Studio"],
+            title: ["Visual Studio Code", "Git/GitHub", "Cisco Packet Tracer", ",
             icons: [
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#0078D7" d="M0 0h128v128H0z"/><path fill="#fff" d="M32 32l64 32-64 32V32z"/></svg>, // VS Code icon placeholder
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#181717" d="M64 0a64 64 0 0 0-20 124c3 .6 4-1.3 4-2.9v-10.3c-16 3.5-19-7-19-7-2.7-6.9-6.6-8.7-6.6-8.7-5.4-3.7.4-3.6.4-3.6 6 0 9.2 6.1 9.2 6.1 5.3 9 13.9 6.4 17.3 4.9.5-3.8 2.1-6.4 3.8-7.9-12.8-1.4-26.2-6.4-26.2-28.5 0-6.3 2.3-11.4 6-15.5-.6-1.5-2.6-7.6.6-15.8 0 0 4.9-1.6 16 6a55.1 55.1 0 0 1 29 0c11-7.6 16-6 16-6 3.2 8.2 1.2 14.3.6 15.8 3.7 4.1 6 9.2 6 15.5 0 22.1-13.4 27-26.2 28.4 2.2 1.9 4.2 5.6 4.2 11.3v16.7c0 1.6 1.1 3.5 4 2.9A64 64 0 0 0 64 0"/></svg>, // GitHub
                 <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#1BA0E1" d="M64 0l64 37.1v53.8L64 128 0 90.9V37.1z"/><path fill="#fff" d="M64 8L8 41.6v44.8L64 120l56-33.6V41.6z"/></svg>, // Cisco Packet Tracer placeholder
-                <svg className="w-5 h-5" viewBox="0 0 128 128"><path fill="#5C2D91" d="M0 0h128v128H0z"/><path fill="#fff" d="M32 32l64 64"/></svg> // Visual Studio placeholder
-            ],
+                ],
             rotation: -2
         },
         { 
