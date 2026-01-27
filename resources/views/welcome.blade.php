@@ -109,7 +109,7 @@
 </head>
 <body>
     <div id="root"></div>
-    @verbatim
+  
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
         const { motion, AnimatePresence } = window.Motion || window.framerMotion || window.FramerMotion || {};
@@ -622,6 +622,5 @@ const SkillsCardsSection = () => {
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
     </script>
-    @endverbatim
 </body>
 </html>
