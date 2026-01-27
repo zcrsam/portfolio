@@ -1,8 +1,5 @@
+/vendor
+/node_modules
 .git
-node_modules
-tests
-storage/logs
-storage/framework/cache
-storage/framework/sessions
+.gitignore
 .env
-.env.*
