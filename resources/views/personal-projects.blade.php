@@ -67,6 +67,31 @@
       .modal-card{grid-template-columns:1fr}
       .modal-left{min-height:180px}
     }
+
+    @media (max-width: 768px) {
+      body { padding: 20px; }
+      h1 { font-size: 32px; }
+      p.lead { font-size: 0.95rem; }
+      .grid { gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .card { padding: 16px; min-height: 160px; }
+      .card h3 { font-size: 1.1rem; }
+      .muted { font-size: 0.9rem; }
+      .chip { font-size: 0.75rem; padding: 4px 8px; }
+      .more-btn { padding: 6px 10px; font-size: 0.9rem; }
+      .back { padding: 6px 10px; font-size: 0.9rem; }
+      .modal-right { padding: 20px; }
+      .modal-right h2 { font-size: 1.8rem; }
+      .btn-outline, .btn-primary { padding: 8px 12px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      h1 { font-size: 28px; }
+      .grid { gap: 16px; grid-template-columns: 1fr; }
+      .card { padding: 14px; }
+      .modal-card { max-width: 95%; }
+      .modal-right { padding: 16px; }
+    }
   </style>
 </head>
 <body>
